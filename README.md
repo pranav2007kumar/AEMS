@@ -12,6 +12,7 @@
 ![EasyOCR](https://img.shields.io/badge/EasyOCR-ANPR-orange?style=flat)
 ![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat&logo=threedotjs&logoColor=white)
 ![Groq](https://img.shields.io/badge/Groq-LLM%20assistant-f55036?style=flat)
+![License](https://img.shields.io/badge/License-MIT-blue?style=flat)
 
 ---
 
@@ -322,4 +323,15 @@ Campus geometry © OpenStreetMap contributors (ODbL), stored in `tools/campus-os
 
 ---
 
-*Entry with permission. Exit with verification.*
+## 👥 Team
+
+Built by **Team PROXIMA'S** for Genesis 2026.
+
+---
+
+## 📄 License
+
+MIT: see [LICENSE](LICENSE). Third-party libraries, pretrained weights, and map data keep their own licences (Three.js: MIT; OpenStreetMap campus data: ODbL; Ultralytics YOLO11 and EasyOCR: their respective upstream licences). Real campus and student records are **not** included here; the seeded directory is fictional demo data.
+
+<p align="center"><b>Built for Genesis 2026</b><br>
+<i>Entry with permission. Exit with verification.</i></p>
