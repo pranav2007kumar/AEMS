@@ -138,6 +138,8 @@ Plus **queue estimates** (how long the queue will take to clear) and **historica
 
 ## 🏛️ Architecture
 
+See [ARCHITECTURE.md](ARCHITECTURE.md) (and the Mermaid source [AEMS-Architecture.mmd](AEMS-Architecture.mmd)) for the visual system diagram, and [backend/README.md](backend/README.md) for the API overview.
+
 ```
 ┌────────────────────────── Browser (vanilla JS) ──────────────────────────┐
 │ Visitor · Warden · Guard · Security Head   Three.js 3D campus            │
@@ -183,7 +185,10 @@ Plus **queue estimates** (how long the queue will take to clear) and **historica
 ```
 AEMS/
 ├── README.md
+├── LICENSE
+├── ARCHITECTURE.md, AEMS-Architecture.mmd   ← system diagram
 ├── backend/
+│   ├── README.md                                            ← API overview
 │   ├── main.py, registry.py, monitoring.py, tailgating.py   ← API
 │   ├── anpr.py, camera.py, anpr_adapter.py, plate_reader.py ← plate recognition
 │   ├── ai.py                                                ← LLM assistant
@@ -192,6 +197,7 @@ AEMS/
 │   ├── migrations/                                          ← Alembic 0001–0007
 │   ├── frontend/                                            ← backend-ui.js, head-monitor.js, live-camera.js
 │   ├── models/
+│   │   ├── README.md           (detector + CRNN pipeline notes)
 │   │   ├── plate-detector.pt   (YOLO11s number-plate detector, trained by us)
 │   │   ├── ocr/english_g2.pth  (EasyOCR English recognizer — fallback only)
 │   │   └── campus-anpr.pt      (CRNN plate-text reader, trained by us — primary OCR)
