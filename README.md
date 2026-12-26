@@ -114,7 +114,7 @@ Sidebar sections, all on one page:
 | **AI assistant** | An **LLM that queries the database**: *"how many cars arrived between 10:00 and 10:30?"*, daily briefing, unusual-activity notes |
 | **Settings** | Capacity, minimum recognition score, normal / lockdown entry policy, queue settings |
 
-Plus **queue estimates** (how long the queue will take to clear) and **historical arrival frequency** (busiest hours of the last 10–15 hours) so the head can plan guard staffing.
+Plus **queue estimates** (how long the queue will take to clear) and **historical arrival frequency** (busiest hours of the last 12 hours) so the head can plan guard staffing.
 
 ---
 
@@ -177,7 +177,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) (and the Mermaid source [AEMS-Architectur
 | Plate detection | Ultralytics YOLO11s (`plate-detector.pt`) |
 | Plate reading | Our CRNN: MobileNetV3-Large → BiLSTM → CTC (`campus-anpr.pt`); EasyOCR English as fallback |
 | LLM assistant | Groq API (optional) |
-| Tests | pytest (13 tests) |
+| Tests | pytest (14 tests) |
 
 ---
 
@@ -240,10 +240,12 @@ PYTHONPATH=. PORT=4174 LOCAL_DEMO_LOGIN=1 python -u backend/run.py
 ```
 ```powershell
 # Windows PowerShell
-$env:PYTHONPATH="."; $env:PORT="4174"; $env:LOCAL_DEMO_LOGIN="1"
+$env:PYTHONPATH="."
+$env:PORT="4174"
+$env:LOCAL_DEMO_LOGIN="1"
 python -u backend/run.py
 ```
-Open **http://127.0.0.1:4174/** (API docs at `/docs`). The database, demo students, wardens and guards are created automatically on first start.
+Open **http://127.0.0.1:4174/** (API docs at `/docs`). Note that `backend/run.py` already enables `LOCAL_DEMO_LOGIN=1` automatically outside production. The database, demo students, wardens, and guards are created automatically on first start.
 
 ### 4. Try the full flow
 Sign-in for the staff portals (**local demo only**): username `1234`, password `1234`. In the Warden portal pick Menon or Devi.
@@ -259,7 +261,7 @@ Sign-in for the staff portals (**local demo only**): username `1234`, password `
 ```bash
 pip install -r backend/requirements-anpr.txt     # use CPU torch wheels if you have no GPU
 ```
-Then start the server with `ANPR_ENABLE_INFERENCE=1`. The weights are already in `backend/models/`. In the guard portal click **Start camera → Recognize current frame**.
+`backend/run.py` enables `ANPR_ENABLE_INFERENCE=1` automatically outside production when the detector and EasyOCR weights exist. You can also set it explicitly before starting the server. The weights are already in `backend/models/`. In the guard portal, click **Start camera → Recognize current frame**.
 
 ### 6. Optional: LLM assistant
 ```bash
